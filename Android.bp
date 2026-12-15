@@ -1,0 +1,89 @@
+android_library {
+    name: "Settings-core",
+    defaults: [
+        "SettingsLib-search-defaults",
+        "SettingsLintDefaults",
+        "SpaPrivilegedLib-defaults",
+    ],
+
+    srcs: [
+        "src/**/*.java",
+        "src/**/*.kt",
+    ],
+    exclude_srcs: [
+        "src/com/android/settings/biometrics/fingerprint2/lib/**/*.kt",
+    ],
+    javac_shard_size: 50,
+    use_resource_processor: true,
+    resource_dirs: [
+        "res",
+        "res-export", // for external usage
+        "res-product",
+    ],
+    optional_uses_libs: ["com.android.extensions.appfunctions"],
+    static_libs: [
+        // External dependencies
+        "androidx.compose.runtime_runtime-livedata",
+        "androidx.lifecycle_lifecycle-livedata-ktx",
+        "androidx.navigation_navigation-fragment-ktx",
+        "androidx.slice_slice-builders",
+        "androidx.slice_slice-core",
+        "androidx.slice_slice-view",
+        "androidx.window_window-java",
+        "gson",
+        "guava",
+
+        // Android internal dependencies
+        "BiometricsSharedLib",
+        "SystemUIUnfoldLib",
+        "WifiTrackerLib",
+        "android.companion.flags-aconfig-java",
+        "android.companion.virtualdevice.flags-aconfig-java",
+        "android.hardware.biometrics.flags-aconfig-java",
+        "android.hardware.dumpstate-V1-java",
+        "com.android.webapp.flags-aconfig-exported-java",
+        "com_android_server_accessibility_flags_lib",
+        "connectivity_flags_lib",
+        "net-utils-framework-common",
+        "notification_flags_lib",
+        "securebox",
+        "//frameworks/libs/systemui:com_android_systemui_shared_flags_lib",
+        "//frameworks/libs/systemui:msdl",
+        "WindowManager-Shell-shared-desktopMode",
+
+        // Settings dependencies
+        "FingerprintManagerInteractor",
+        "MediaDrmSettingsFlagsLib",
+        "Settings-change-ids",
+        "SettingsLib",
+        "SettingsLibActivityEmbedding",
+        "SettingsLibService",
+        "aconfig_settings_flags_lib",
+        "accessibility_settings_flags_lib",
+        "contextualcards",
+        "development_settings_flag_lib",
+        "factory_reset_flags_lib",
+        "settings-protos-lite",
+        "fuelgauge-protos-lite",
+        "settings-logtags",
+        "statslog-settings",
+        "setupdesign-lottie-loading-layout",
+        "device_policy_aconfig_flags_lib",
+        "keyboard_flags_lib",
+        "com_android_systemui_flags_lib",
+        "settings_connectivity_flags_lib",
+        "Spa-search",
+        "SettingsInterfaceLib",
+
+        // app function dependencies
+        "androidx.appsearch_appsearch",
+        "androidx.appsearch_appsearch-builtin-types",
+        "com.android.extensions.appfunctions.impl",
+        "device-state-schema",
+        "dynamiccolors",
+        "com.android.text.flags-aconfig-java",
+
+        // add this !!!!!
+         "androidx.viewpager2_viewpager2",
+        "androidx.recyclerview_recyclerview",
+    ],

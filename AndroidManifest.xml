@@ -1,0 +1,62 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          xmlns:tools="http://schemas.android.com/tools"
+          package="com.android.settings"
+          coreApp="true"
+          android:sharedUserId="android.uid.system">
+
+    <original-package android:name="com.android.settings"/>
+
+   // add this to others permissions .
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_SUPERUSER" />
+
+    <application
+            android:name=".SettingsApplication"
+            android:label="@string/settings_label"
+            android:icon="@drawable/ic_launcher_settings"
+            android:theme="@style/Theme.Settings"
+            android:hardwareAccelerated="true"
+            android:requiredForAllUsers="true"
+            android:supportsRtl="true"
+            android:backupAgent="com.android.settings.backup.SettingsBackupHelper"
+            android:restoreAnyVersion="true"
+            android:usesCleartextTraffic="true"
+            android:defaultToDeviceProtectedStorage="true"
+            android:directBootAware="true"
+            android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+            android:gwpAsanMode="always"
+            android:enableOnBackInvokedCallback="true">
+
+        <uses-library android:name="org.apache.http.legacy" />
+
+
+        <property
+            android:name="android.window.PROPERTY_ACTIVITY_EMBEDDING_SPLITS_ENABLED"
+            android:value="true" />
+
+
+       
+        // add this activity to after the content 
+        <activity
+            android:name=".systemvitals.SystemVitalsActivity"
+            android:label="@string/system_vitals_title"
+            android:theme="@android:style/Theme.DeviceDefault.Settings"
+            android:exported="true" />
+
+        <service
+            android:name=".appfunctions.DeviceStateAppFunctionService"
+            android:permission="android.permission.BIND_APP_FUNCTION_SERVICE"
+            android:exported="true"
+            android:enabled="@bool/config_device_state_app_functions_enabled"
+            android:featureFlag="com.android.settings.flags.device_state">
+            <property android:name="android.app.appfunctions"
+                android:value="appfunctions.xml"/>
+            <intent-filter>
+                <action android:name="android.app.appfunctions.AppFunctionService"/>
+            </intent-filter>
+        </service>
+
+        <!-- This is the longest AndroidManifest.xml ever. -->
+
+    </application>
+</manifest>
